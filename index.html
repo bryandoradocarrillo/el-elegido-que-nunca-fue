@@ -39,22 +39,20 @@ repeating-linear-gradient(90deg,transparent 0 7%,#0b1723 7.1% 7.7%,transparent 7
 .sigil{width:76px;height:76px;margin:0 auto 27px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--silver);font:32px 'Cinzel',serif;background:rgba(7,12,20,.48);box-shadow:0 0 60px rgba(131,169,197,.16)}
 .kicker{font:500 10px 'Cinzel',serif;letter-spacing:.34em;text-transform:uppercase;color:var(--silver)}
 h1,h2{font-family:'Cinzel',Georgia,serif;font-weight:500;line-height:1.4}
-h1{font-size:clamp(29px,6vw,55px);letter-spacing:.075em;margin:23px 0 12px;text-shadow:0 4px 40px #000}
+h1{font-size:clamp(24px,4.4vw,44px);letter-spacing:.045em;margin:22px 0 5px;text-shadow:0 4px 40px #000;max-width:100%;text-wrap:balance}
+.realm-name{display:block;margin:0 0 18px;color:#91a5b6;font:500 10px 'Cinzel',serif;letter-spacing:.42em;text-transform:uppercase}
 .subtitle{font-size:clamp(19px,3vw,24px);font-style:italic;color:#c1ccd5;margin:0}
 .rule{width:120px;height:1px;margin:28px auto;background:linear-gradient(90deg,transparent,var(--silver),transparent)}
-.hero-message{max-width:560px;margin:0 auto 34px;color:#d5dfe7;font-size:21px;font-style:italic;line-height:1.65}
+.hero-message{max-width:560px;margin:0 auto 34px;color:#d5dfe7;font-size:21px;font-style:italic;line-height:1.65;text-wrap:balance}
 .btn{display:inline-block;padding:13px 25px;border:1px solid rgba(170,196,216,.62);background:rgba(112,145,171,.14);color:#ffffff;text-decoration:none;font:500 10px 'Cinzel',serif;letter-spacing:.22em;transition:.3s}
 .btn:hover{background:rgba(112,145,171,.22);box-shadow:0 0 35px rgba(112,145,171,.18);transform:translateY(-2px)}
 .hint{margin-top:17px;color:#8496a6;font-size:14px}
 main{padding-bottom:70px}
-.heading{text-align:center;padding:62px 0 38px}
-.heading h2{font-size:clamp(27px,4.5vw,39px);letter-spacing:.06em;margin:12px 0}
-.heading .subtitle{font-size:19px}
 .passage{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(260px,.82fr);gap:clamp(22px,4vw,48px);align-items:center;margin:0 auto 34px;padding:clamp(18px,3vw,30px);position:relative;
 background:linear-gradient(115deg,rgba(14,25,37,.78),rgba(8,15,23,.52));border-top:1px solid rgba(164,191,211,.13);border-bottom:1px solid rgba(164,191,211,.13);}
-.passage:nth-of-type(even){grid-template-columns:minmax(260px,.82fr) minmax(0,1.08fr)}
-.passage:nth-of-type(even) .passage-copy{order:2}
-.passage:nth-of-type(even) .scene{order:1}
+.passage-two,.passage-four,.passage-six{grid-template-columns:minmax(260px,.82fr) minmax(0,1.08fr)}
+.passage-two .passage-copy,.passage-four .passage-copy,.passage-six .passage-copy{order:2}
+.passage-two .scene,.passage-four .scene,.passage-six .scene{order:1}
 .passage-copy{min-width:0}
 .passage p{margin:0 0 19px}
 .passage p:last-child{margin-bottom:0}
@@ -88,8 +86,8 @@ footer{text-align:center;padding:25px 12px 45px;color:#718394;font:10px 'Cinzel'
 @keyframes rise{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:720px){
  body{font-size:18px}.wrap{width:calc(100% - 22px)}.hero{min-height:90svh}
- .kicker{letter-spacing:.23em}.passage,.passage:nth-of-type(even){grid-template-columns:1fr;gap:18px;padding:22px 17px;margin-bottom:24px}
- .passage:nth-of-type(even) .passage-copy,.passage:nth-of-type(even) .scene{order:initial}
+ .kicker{letter-spacing:.23em}.realm-name{letter-spacing:.3em;font-size:9px}h1{font-size:clamp(23px,7vw,34px);letter-spacing:.035em}.passage,.passage-two,.passage-four,.passage-six{grid-template-columns:1fr;gap:18px;padding:22px 17px;margin-bottom:24px}
+ .passage-two .passage-copy,.passage-four .passage-copy,.passage-six .passage-copy,.passage-two .scene,.passage-four .scene,.passage-six .scene{order:initial}
  .scene{width:min(100%,520px);margin:0 auto}
  .image-frame,.scene-radiancia .image-frame,.scene-rey .image-frame,.scene-hollow .image-frame,.scene-vacio .image-frame,.scene-caballerito .image-frame,.scene-abismo .image-frame,.scene-batalla .image-frame{height:clamp(230px,68vw,390px)}
  .scene-batalla .image-frame{height:clamp(280px,85vw,470px)}
@@ -103,7 +101,8 @@ footer{text-align:center;padding:25px 12px 45px;color:#718394;font:10px 'Cinzel'
  <div class="hero-inner wrap">
   <div class="sigil">✧</div>
   <div class="kicker">Memorias del reino olvidado</div>
-  <h1>H A L L O W N E S T</h1>
+  <h1>EL ELEGIDO QUE NUNCA FUE</h1>
+  <span class="realm-name">H A L L O W N E S T</span>
   <p class="subtitle">Donde la luz cayó, el Vacío aguardó.</p>
   <div class="rule"></div>
   <p class="hero-message">«En las profundidades donde todo parecía perdido, una voluntad sin nombre encontró su propio destino».</p>
@@ -111,10 +110,6 @@ footer{text-align:center;padding:25px 12px 45px;color:#718394;font:10px 'Cinzel'
  </div>
 </header>
 <main id="cronicas" class="wrap">
- <section class="heading">
-    <h2>EL ELEGIDO QUE NUNCA FUE</h2>
-  <div class="rule"></div>
- </section>
  
 <section class="passage passage-one">
   <div class="passage-copy">
